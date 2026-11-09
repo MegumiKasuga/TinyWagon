@@ -7,6 +7,8 @@ public class RailBufferStopBlocks {
     public static  final BlockReg<RailBufferStopBlock> RAIL_BUFFER_STOP_BLOCK_REG =
             BlockReg.of("rail_buffer_stop",RailBufferStopBlock::new)
                     .strength(1.0f,1.0f)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops()
                     .setParent(TinyWagonRegistry.COMMON);
     public static void bootstrop(){}
 

@@ -24,17 +24,17 @@ public class BufferStopItem extends Item {
         Level level = useOnContext.getLevel();
         BlockPos railPos = useOnContext.getClickedPos();
         BlockState clicked = level.getBlockState(railPos);
+        BlockPos below = railPos.below();
+       BlockState newState = RailBufferStopBlocks.RAIL_BUFFER_STOP_BLOCK_REG.getEntry().defaultBlockState();
 
         if (!clicked.is(Blocks.RAIL)){
             return InteractionResult.PASS;
         }
 
-        BlockPos below = railPos.below();
         if (!level.getBlockState(below).isFaceSturdy(level,below,Direction.UP)){
             return InteractionResult.PASS;
         }
 
-        BlockState newState = RailBufferStopBlocks.RAIL_BUFFER_STOP_BLOCK_REG.getEntry().defaultBlockState();
         if (!newState.canSurvive(level,railPos)){
             return InteractionResult.PASS;
         }
