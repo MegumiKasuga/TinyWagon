@@ -1,7 +1,7 @@
 package cn.kycraft.tinywagon.block;
 
+import cn.kycraft.lattice.registration.minecraft.block.BlockReg;
 import cn.kycraft.tinywagon.registeries.TinyWagonRegistry;
-import lib.kasuga.registration.minecraft.block.BlockReg;
 
 public class RailBufferStopBlocks {
     public static  final BlockReg<RailBufferStopBlock> RAIL_BUFFER_STOP_BLOCK_REG =

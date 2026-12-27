@@ -1,4 +1,33 @@
 pluginManagement {
+    apply from: file('gradle/lattice-dependency.gradle')
+    def lattice = settings.ext.latticeDependency
+    if (lattice.useLocal) {
+        includeBuild(new File(lattice.localDirectory, 'modules/gradle-plugin'))
+    } else {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    if (lattice.mavenLocal) {
+                        settings.pluginManagement.repositories.mavenLocal()
+                    } else {
+                        maven {
+                            name = 'LatticePlugins'
+                            url = lattice.mavenUrl
+                            allowInsecureProtocol = lattice.allowInsecure
+                        }
+                    }
+                }
+                filter { includeGroup('lattice.build') }
+            }
+        }
+        resolutionStrategy {
+            eachPlugin {
+                if (requested.id.id.startsWith('builder.lattice.')) {
+                    useModule(lattice.pluginModule)
+                }
+            }
+        }
+    }
     repositories {
         gradlePluginPortal()
         maven { url = 'https://maven.neoforged.net/releases' }
@@ -16,3 +45,5 @@ rootProject.name = 'TinyWagon'
 
 include ':modules:core'
 include ':modules:resources'
+include ':modules:track'
+include ':modules:wagon'

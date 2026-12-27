@@ -5,10 +5,14 @@ plugins {
     id 'idea'
 }
 
-version = mod_version
-group = mod_group_id
+apply from: rootProject.file('gradle/minecraft-library.gradle')
 base { archivesName = mod_id }
 
+// Feature modules depend on core (`api project(':modules:core')`), so core cannot depend on them
+// as project dependencies. Instead they are evaluated first and their source sets are bundled
+// into the mod's dev runs and into core's jar (core hosts the @Mod entry point).
+def featureModules = [':modules:track', ':modules:wagon'].collect { project(it) }
+featureModules.each { evaluationDependsOn(it.path) }
 
 sourceSets {
     main {
@@ -18,16 +22,7 @@ sourceSets {
     }
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
 neoForge {
-    version = project.neo_version
-
-    parchment {
-        mappingsVersion  = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
-
     runs {
         client  { client();   systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id }
         server  { server();   programArgument '--nogui'
@@ -47,21 +42,15 @@ neoForge {
     }
 
     mods {
-        "${mod_id}" { sourceSet(sourceSets.main) }
+        "${mod_id}" {
+            featureModules.each { sourceSet(it.sourceSets.main) }
+            sourceSet(sourceSets.main)
+        }
     }
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-
-dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
-    implementation files('../../libs/kasuga-library-1.0.0-all.jar')
+tasks.named('jar', Jar) {
+    from(featureModules.collect { it.sourceSets.main.output })
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -74,6 +63,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            latticeVersion         : latticeVersion,
             mod_authors            : mod_authors,
             mod_description        : mod_description
     ]

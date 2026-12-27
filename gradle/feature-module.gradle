@@ -1,0 +1,5 @@
+apply from: rootProject.file('gradle/minecraft-library.gradle')
+// Core is the mod host: compile against its classes, but keep its bundled jar off the runtime
+// classpath. Dev runs register core's source set through `neoForge.mods` instead so that module
+// classes are not present twice (the core jar bundles the feature modules for release).
+dependencies { compileOnly project(':modules:core') }

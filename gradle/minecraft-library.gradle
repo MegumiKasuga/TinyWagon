@@ -1,0 +1,32 @@
+// Shared tooling and external game APIs. Each project resolves its own declared dependencies.
+version = mod_version
+group = mod_group_id
+base { archivesName = "${mod_id}-${project.name}" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = project.neo_version
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+}
+repositories {
+    mavenCentral()
+}
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+dependencies {
+    implementation('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }
+    additionalRuntimeClasspath('io.micronaut:micronaut-inject:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }
+    additionalRuntimeClasspath('io.micronaut:micronaut-aop:4.9.10') { exclude group: 'org.slf4j', module: 'slf4j-api' }
+    annotationProcessor 'io.micronaut:micronaut-inject-java:4.9.10'
+    // Lattice (formerly KasugaLibNext), resolved from the sibling source tree via composite build
+    // (or from Maven when latticeDependencyMode=off); see gradle/lattice-dependency.gradle.
+    implementation(latticeLibraryDependency) {
+        useBundle(delegate)
+        transitive = false
+    }
+    implementation("cn.kycraft.lattice:inject:${latticeVersion}") { transitive = false }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

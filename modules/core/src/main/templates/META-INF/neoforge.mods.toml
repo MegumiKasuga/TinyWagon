@@ -80,10 +80,10 @@ Example mod description.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="kasuga_lib"
+    modId="lattice"
     type="required"
-    versionRange="[1.0.0,)"
-    ordering="AFTER"
+    versionRange="[${latticeVersion},)"
+    ordering="NONE"
     side="BOTH"
 
 # Here's another dependency

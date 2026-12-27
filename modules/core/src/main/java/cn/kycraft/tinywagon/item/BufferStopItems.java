@@ -1,11 +1,11 @@
 package cn.kycraft.tinywagon.item;
 
+import cn.kycraft.lattice.registration.minecraft.item.ItemReg;
 import cn.kycraft.tinywagon.registeries.TinyWagonRegistry;
-import lib.kasuga.registration.minecraft.item.ItemReg;
-import net.minecraft.world.item.Item;
 
 public class BufferStopItems {
-    public static final ItemReg<Item> BUFFER_STOP_ITEMS = new ItemReg<>("buffer_stop",reg ->props -> new BufferStopItem(props)).setParent(TinyWagonRegistry.COMMON);
+    public static final ItemReg<BufferStopItem> BUFFER_STOP_ITEMS =
+            ItemReg.of("buffer_stop", BufferStopItem::new).setParent(TinyWagonRegistry.COMMON);
 
     public static void bootstrap(){}
 
